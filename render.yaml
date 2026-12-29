@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: landsafe-irshalwadi
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: waitress-serve --host=0.0.0.0 --port $PORT app:app
+    disk:
+      name: landsafe-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/landsafe.db
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USER
+        value: controller
+      - key: ADMIN_PASSWORD
+        generateValue: true
